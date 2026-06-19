@@ -115,6 +115,26 @@ print(json_output)
 | Image  | `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.tiff`, `.tif`, `.gif` |
 | PDF    | `.pdf`                                          |
 
+## Web App (Frontend Only)
+
+A browser-based UI — **no backend, no Three.js**. All OCR and PDF parsing runs locally via Tesseract.js and PDF.js.
+
+```bash
+cd web
+npm install
+npm run dev      # development at http://localhost:5173
+npm run build    # static build → web/dist/
+npm start        # preview production build on port 3000
+```
+
+### Deploy on Replit
+
+1. Import this repo into Replit
+2. Replit reads `.replit` and runs the web app automatically
+3. For production deploy, it builds static files and serves `web/dist/`
+
+Your files never leave the browser — ideal for privacy and fast Replit hosting.
+
 ## License
 
 MIT

@@ -1,0 +1,20 @@
+run = "cd web && npm install && npm run dev"
+hidden = ["web/node_modules", "web/dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+run = ["sh", "-c", "cd web && npm install && npm run build && npx --yes serve dist -l 3000"]
+deploymentTarget = "static"
+
+[[ports]]
+localPort = 5173
+externalPort = 80
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[agent]
+excludedCommands = ["cd web && npm install"]

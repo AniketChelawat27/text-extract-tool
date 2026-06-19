@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Extract text from images and PDFs — instantly, privately, in your browser." />
+    <title>Lumina — Image & PDF to Text</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      html,body{background:#050507;color:#f4f4f5;margin:0}
+    </style>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+      <div class="noise"></div>
+    </div>
+
+    <div class="shell">
+      <nav class="nav">
+        <div class="logo">
+          <span class="logo-mark">◈</span>
+          <span>Lumina</span>
+        </div>
+        <div class="nav-status">
+          <span class="status-dot"></span>
+          <span id="status-label">Ready</span>
+        </div>
+      </nav>
+
+      <main class="layout">
+        <section class="hero">
+          <div class="hero-tag">
+            <span class="tag-dot"></span>
+            Private · Browser-native
+          </div>
+          <h1 class="headline">
+            Extract text<br />
+            <em>from anything.</em>
+          </h1>
+          <p class="lede">
+            Images and PDFs → clean text in seconds. Zero uploads.
+            Everything runs locally on your device.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-val">OCR</span>
+              <span class="stat-key">Images</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">PDF</span>
+              <span class="stat-key">Native + scan</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">JSON</span>
+              <span class="stat-key">Export</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-inner">
+            <div class="panel-head">
+              <h2>Upload</h2>
+              <span class="panel-hint">Drop or browse</span>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload file">
+              <input type="file" id="file-input" accept="image/*,.pdf,application/pdf" hidden />
+              <div class="dropzone-empty" id="dropzone-empty">
+                <div class="dropzone-ring">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p class="drop-title">Drop your file</p>
+                <p class="drop-formats">PNG · JPG · WEBP · GIF · PDF</p>
+                <button type="button" class="btn btn-outline" id="browse-btn">Choose file</button>
+              </div>
+              <div class="dropzone-file hidden" id="preview">
+                <div class="file-thumb">
+                  <img id="preview-img" alt="" />
+                  <div class="file-pdf hidden" id="preview-pdf-icon">PDF</div>
+                </div>
+                <div class="file-info">
+                  <span class="file-name" id="preview-name"></span>
+                  <span class="file-meta" id="preview-meta"></span>
+                </div>
+                <button type="button" class="file-remove" id="clear-btn" aria-label="Remove">✕</button>
+              </div>
+            </div>
+
+            <div class="options">
+              <label class="switch">
+                <input type="checkbox" id="force-ocr" />
+                <span class="switch-ui"></span>
+                <span>Force OCR on PDFs</span>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-run" id="extract-btn" disabled>
+              <span class="btn-run-text">Run extraction</span>
+              <span class="btn-run-icon">→</span>
+            </button>
+
+            <div class="progress hidden" id="progress">
+              <div class="progress-track">
+                <div class="progress-bar" id="progress-fill"></div>
+              </div>
+              <p class="progress-label" id="progress-status">Initializing engine…</p>
+            </div>
+
+            <section class="output hidden" id="results">
+              <div class="output-head">
+                <h3>Result</h3>
+                <div class="output-actions">
+                  <button type="button" class="chip" id="copy-btn">Copy</button>
+                  <button type="button" class="chip" id="download-txt-btn">.txt</button>
+                  <button type="button" class="chip" id="download-json-btn">.json</button>
+                </div>
+              </div>
+              <div class="tabs">
+                <button type="button" class="tab active" data-tab="text">Text</button>
+                <button type="button" class="tab" data-tab="json">JSON</button>
+                <button type="button" class="tab" data-tab="pages">Pages</button>
+              </div>
+              <div class="tab-panel active" id="panel-text">
+                <pre class="code-block" id="output-text"></pre>
+              </div>
+              <div class="tab-panel" id="panel-json">
+                <pre class="code-block code-json" id="output-json"></pre>
+              </div>
+              <div class="tab-panel" id="panel-pages">
+                <div class="pages" id="pages-list"></div>
+              </div>
+              <p class="output-meta" id="results-meta"></p>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        Tesseract.js · PDF.js · No server required
+      </footer>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
