@@ -135,6 +135,26 @@ npm start        # preview production build on port 3000
 
 Your files never leave the browser — ideal for privacy and fast Replit hosting.
 
+### SEO configuration
+
+Before deploying, set your public site URL in `web/.env`:
+
+```bash
+cp web/.env.example web/.env
+# Edit VITE_SITE_URL to your live domain, e.g. https://your-app.replit.app
+```
+
+This powers canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt` (auto-generated on build).
+
+**Included SEO assets:**
+- Meta tags (description, keywords, robots, theme-color)
+- Open Graph + Twitter Card tags
+- JSON-LD structured data (WebSite, WebApplication, FAQPage, HowTo, Organization)
+- `site.webmanifest` (PWA)
+- `og-image.svg` (1200×630 social preview)
+- On-page FAQ section
+- `sitemap.xml` + `robots.txt` (generated at build time)
+
 ## License
 
 MIT

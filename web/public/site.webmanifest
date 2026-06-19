@@ -1,0 +1,20 @@
+{
+  "name": "Lumina — Image & PDF to Text",
+  "short_name": "Lumina",
+  "description": "Free online OCR tool. Extract text from PDFs and images instantly in your browser. 100% private — no uploads.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "orientation": "any",
+  "categories": ["productivity", "utilities"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

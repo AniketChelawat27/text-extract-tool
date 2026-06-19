@@ -1,21 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Extract text from images and PDFs — instantly, privately, in your browser." />
-    <title>Lumina — Image & PDF to Text</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Primary SEO -->
+    <title>Free OCR Online — Extract Text from PDF &amp; Images | Lumina</title>
+    <meta
+      name="description"
+      content="Free online OCR tool. Extract text from PDFs and images (PNG, JPG, WEBP, GIF) instantly in your browser. 100% private — no uploads, no signup. Export as JSON or TXT."
+    />
+    <meta
+      name="keywords"
+      content="OCR online, PDF to text, image to text, extract text from PDF, free OCR, browser OCR, Tesseract online, scan to text, PDF OCR, photo to text, document scanner online, text extraction tool, convert image to text, PDF text extractor"
+    />
+    <meta name="author" content="Lumina" />
+    <meta name="creator" content="Lumina" />
+    <meta name="publisher" content="Lumina" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="rating" content="general" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="en" href="__SITE_URL__/" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lumina" />
+    <meta property="og:title" content="Free OCR Online — Extract Text from PDF &amp; Images" />
+    <meta
+      property="og:description"
+      content="Extract text from PDFs and images instantly in your browser. Free, private, no uploads required. Powered by Tesseract.js and PDF.js."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="__SITE_URL__/og-image.svg" />
+    <meta property="og:image:alt" content="Lumina — Free OCR tool for PDF and image text extraction" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free OCR Online — Extract Text from PDF &amp; Images" />
+    <meta
+      name="twitter:description"
+      content="Free browser-based OCR. Convert PDFs and images to text instantly. No uploads, fully private."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.svg" />
+    <meta name="twitter:image:alt" content="Lumina OCR tool preview" />
+
+    <!-- App / PWA -->
+    <meta name="application-name" content="Lumina" />
+    <meta name="apple-mobile-web-app-title" content="Lumina" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="theme-color" content="#050507" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Icons & manifest -->
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "__SITE_URL__/#website",
+        "url": "__SITE_URL__/",
+        "name": "Lumina",
+        "description": "Free online OCR tool to extract text from PDFs and images in your browser.",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "__SITE_URL__/#organization" }
+      }
+    </script>
+
+    <!-- Structured Data: Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "__SITE_URL__/#organization",
+        "name": "Lumina",
+        "url": "__SITE_URL__/",
+        "logo": "__SITE_URL__/favicon.svg",
+        "sameAs": []
+      }
+    </script>
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "@id": "__SITE_URL__/#app",
+        "name": "Lumina — Image & PDF to Text",
+        "url": "__SITE_URL__/",
+        "description": "Free browser-based OCR tool. Extract text from PDF documents and images (PNG, JPG, WEBP, GIF) with no server uploads.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires JavaScript. Modern browser with WebAssembly support.",
+        "softwareVersion": "1.0.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "OCR for images",
+          "PDF native text extraction",
+          "OCR fallback for scanned PDFs",
+          "JSON and TXT export",
+          "100% client-side processing",
+          "No file uploads to server"
+        ],
+        "screenshot": "__SITE_URL__/og-image.svg",
+        "author": { "@id": "__SITE_URL__/#organization" },
+        "provider": { "@id": "__SITE_URL__/#organization" }
+      }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Lumina OCR free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Lumina is completely free. There is no signup, subscription, or usage limit. All processing happens in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my files uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Lumina runs entirely in your browser using Tesseract.js and PDF.js. Your files never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file formats does Lumina support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lumina supports PNG, JPG, JPEG, WEBP, GIF, BMP, TIFF for images, and PDF for documents. You can export extracted text as plain TXT or structured JSON."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does PDF text extraction work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For PDFs with embedded text, Lumina extracts it natively. For scanned or image-based PDFs, it renders each page at high resolution and runs OCR automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Force OCR on PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When enabled, Force OCR runs optical character recognition on every PDF page instead of using native text extraction. Use this for scanned documents or low-quality PDFs."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Structured Data: HowTo -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to extract text from a PDF or image online",
+        "description": "Use Lumina to convert PDFs and images to text in your browser for free.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Upload your file",
+            "text": "Drag and drop or browse to select a PDF or image file (PNG, JPG, WEBP, GIF)."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Configure options",
+            "text": "Optionally enable Force OCR for scanned PDF documents."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Run extraction",
+            "text": "Click Run extraction and wait for OCR or native text parsing to complete."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Copy or download",
+            "text": "Copy the extracted text to clipboard or download as .txt or .json."
+          }
+        ]
+      }
+    </script>
+
     <style>
-      html,body{background:#050507;color:#f4f4f5;margin:0}
+      html, body { background: #050507; color: #f4f4f5; margin: 0; }
     </style>
   </head>
-  <body>
+  <body itemscope itemtype="https://schema.org/WebPage">
     <div class="ambient" aria-hidden="true">
       <div class="orb orb-a"></div>
       <div class="orb orb-b"></div>
@@ -24,59 +232,59 @@
     </div>
 
     <div class="shell">
-      <nav class="nav">
-        <div class="logo">
-          <span class="logo-mark">◈</span>
-          <span>Lumina</span>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="logo" itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+          <span class="logo-mark" aria-hidden="true">◈</span>
+          <span itemprop="name">Lumina</span>
         </div>
-        <div class="nav-status">
-          <span class="status-dot"></span>
+        <div class="nav-status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
           <span id="status-label">Ready</span>
         </div>
       </nav>
 
-      <main class="layout">
-        <section class="hero">
+      <main class="layout" id="main-content">
+        <section class="hero" aria-labelledby="hero-heading">
           <div class="hero-tag">
-            <span class="tag-dot"></span>
+            <span class="tag-dot" aria-hidden="true"></span>
             Private · Browser-native
           </div>
-          <h1 class="headline">
+          <h1 class="headline" id="hero-heading">
             Extract text<br />
             <em>from anything.</em>
           </h1>
           <p class="lede">
-            Images and PDFs → clean text in seconds. Zero uploads.
-            Everything runs locally on your device.
+            Free online OCR for images and PDFs. Convert documents to text in seconds —
+            zero uploads, everything runs locally on your device.
           </p>
-          <div class="stats">
-            <div class="stat">
+          <div class="stats" role="list" aria-label="Features">
+            <div class="stat" role="listitem">
               <span class="stat-val">OCR</span>
               <span class="stat-key">Images</span>
             </div>
-            <div class="stat">
+            <div class="stat" role="listitem">
               <span class="stat-val">PDF</span>
               <span class="stat-key">Native + scan</span>
             </div>
-            <div class="stat">
+            <div class="stat" role="listitem">
               <span class="stat-val">JSON</span>
               <span class="stat-key">Export</span>
             </div>
           </div>
         </section>
 
-        <section class="panel">
+        <section class="panel" aria-labelledby="upload-heading">
           <div class="panel-inner">
             <div class="panel-head">
-              <h2>Upload</h2>
+              <h2 id="upload-heading">Upload</h2>
               <span class="panel-hint">Drop or browse</span>
             </div>
 
-            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload file">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF or image file for OCR">
               <input type="file" id="file-input" accept="image/*,.pdf,application/pdf" hidden />
               <div class="dropzone-empty" id="dropzone-empty">
-                <div class="dropzone-ring">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <div class="dropzone-ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
                     <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
@@ -86,14 +294,14 @@
               </div>
               <div class="dropzone-file hidden" id="preview">
                 <div class="file-thumb">
-                  <img id="preview-img" alt="" />
+                  <img id="preview-img" alt="Uploaded file preview" />
                   <div class="file-pdf hidden" id="preview-pdf-icon">PDF</div>
                 </div>
                 <div class="file-info">
                   <span class="file-name" id="preview-name"></span>
                   <span class="file-meta" id="preview-meta"></span>
                 </div>
-                <button type="button" class="file-remove" id="clear-btn" aria-label="Remove">✕</button>
+                <button type="button" class="file-remove" id="clear-btn" aria-label="Remove file">✕</button>
               </div>
             </div>
 
@@ -107,37 +315,37 @@
 
             <button type="button" class="btn btn-run" id="extract-btn" disabled>
               <span class="btn-run-text">Run extraction</span>
-              <span class="btn-run-icon">→</span>
+              <span class="btn-run-icon" aria-hidden="true">→</span>
             </button>
 
-            <div class="progress hidden" id="progress">
+            <div class="progress hidden" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
               <div class="progress-track">
                 <div class="progress-bar" id="progress-fill"></div>
               </div>
               <p class="progress-label" id="progress-status">Initializing engine…</p>
             </div>
 
-            <section class="output hidden" id="results">
+            <section class="output hidden" id="results" aria-labelledby="result-heading">
               <div class="output-head">
-                <h3>Result</h3>
+                <h3 id="result-heading">Result</h3>
                 <div class="output-actions">
                   <button type="button" class="chip" id="copy-btn">Copy</button>
                   <button type="button" class="chip" id="download-txt-btn">.txt</button>
                   <button type="button" class="chip" id="download-json-btn">.json</button>
                 </div>
               </div>
-              <div class="tabs">
-                <button type="button" class="tab active" data-tab="text">Text</button>
-                <button type="button" class="tab" data-tab="json">JSON</button>
-                <button type="button" class="tab" data-tab="pages">Pages</button>
+              <div class="tabs" role="tablist">
+                <button type="button" class="tab active" data-tab="text" role="tab" aria-selected="true">Text</button>
+                <button type="button" class="tab" data-tab="json" role="tab" aria-selected="false">JSON</button>
+                <button type="button" class="tab" data-tab="pages" role="tab" aria-selected="false">Pages</button>
               </div>
-              <div class="tab-panel active" id="panel-text">
+              <div class="tab-panel active" id="panel-text" role="tabpanel">
                 <pre class="code-block" id="output-text"></pre>
               </div>
-              <div class="tab-panel" id="panel-json">
+              <div class="tab-panel" id="panel-json" role="tabpanel">
                 <pre class="code-block code-json" id="output-json"></pre>
               </div>
-              <div class="tab-panel" id="panel-pages">
+              <div class="tab-panel" id="panel-pages" role="tabpanel">
                 <div class="pages" id="pages-list"></div>
               </div>
               <p class="output-meta" id="results-meta"></p>
@@ -146,12 +354,46 @@
         </section>
       </main>
 
+      <section class="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <dl class="faq-list">
+          <div class="faq-item">
+            <dt>Is this OCR tool free?</dt>
+            <dd>Yes — Lumina is 100% free with no signup, limits, or paywalls.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Are my files uploaded anywhere?</dt>
+            <dd>No. Processing runs entirely in your browser. Files never leave your device.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>What formats are supported?</dt>
+            <dd>Images: PNG, JPG, WEBP, GIF, BMP, TIFF. Documents: PDF. Export as TXT or JSON.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>How do I extract text from a scanned PDF?</dt>
+            <dd>Upload the PDF and enable "Force OCR on PDFs" for best results on scanned documents.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>What technology powers Lumina?</dt>
+            <dd>Tesseract.js for OCR and PDF.js for document parsing — both run client-side in WebAssembly.</dd>
+          </div>
+        </dl>
+      </section>
+
       <footer class="foot">
-        Tesseract.js · PDF.js · No server required
+        <p>Tesseract.js · PDF.js · No server required</p>
+        <p class="foot-seo">Free online OCR · PDF to text · Image to text converter</p>
       </footer>
     </div>
 
-    <div class="toast hidden" id="toast"></div>
+    <noscript>
+      <div style="padding:2rem;text-align:center;font-family:system-ui,sans-serif">
+        <h1>Lumina — Free Online OCR</h1>
+        <p>Extract text from PDFs and images in your browser. JavaScript is required to run this tool.</p>
+      </div>
+    </noscript>
+
+    <div class="toast hidden" id="toast" role="alert" aria-live="assertive"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
