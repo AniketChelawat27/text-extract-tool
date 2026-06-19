@@ -72,6 +72,8 @@ export function initUI() {
     preview.classList.add("hidden");
     dropzoneEmpty.classList.remove("hidden");
     previewImg.removeAttribute("src");
+    previewName.textContent = "";
+    previewName.removeAttribute("title");
     extractBtn.disabled = true;
     results.classList.add("hidden");
     fileInput.value = "";
@@ -88,6 +90,7 @@ export function initUI() {
     clearPreview();
     currentFile = file;
     previewName.textContent = file.name;
+    previewName.title = file.name;
     previewMeta.textContent = `${kind.toUpperCase()} · ${formatFileSize(file.size)}`;
 
     if (kind === "image") {
