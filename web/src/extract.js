@@ -1,4 +1,4 @@
-import { createWorker } from "tesseract.js";
+import { createWorker, PSM } from "tesseract.js";
 import * as pdfjs from "pdfjs-dist";
 import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { detectFileKind } from "./utils.js";
@@ -17,15 +17,79 @@ async function getWorker(onProgress) {
           }
         },
       });
+      await worker.setParameters({
+        tessedit_pageseg_mode: PSM.AUTO,
+        preserve_interword_spaces: "1",
+      });
       return worker;
     })();
   }
   return workerPromise;
 }
 
-function hasMeaningfulText(text, minChars = 20) {
-  const cleaned = text.replace(/[^\w\s]/g, "").trim();
-  return cleaned.length >= minChars;
+function textQualityScore(text) {
+  if (!text) return 0;
+  const alnum = (text.match(/[a-zA-Z0-9]/g) || []).length;
+  const lines = text.split("\n").filter((l) => l.trim()).length;
+  return alnum + lines * 15;
+}
+
+function extractNativePageText(textContent) {
+  if (!textContent?.items?.length) return "";
+
+  const rows = new Map();
+
+  for (const item of textContent.items) {
+    const str = item.str?.trim();
+    if (!str) continue;
+
+    const x = item.transform[4];
+    const y = item.transform[5];
+    const lineHeight = Math.abs(item.height || item.transform[3] || 12);
+    const yKey = Math.round(y / Math.max(lineHeight * 0.45, 3));
+
+    if (!rows.has(yKey)) rows.set(yKey, []);
+    rows.get(yKey).push({ x, str });
+  }
+
+  return [...rows.keys()]
+    .sort((a, b) => b - a)
+    .map((yKey) =>
+      rows
+        .get(yKey)
+        .sort((a, b) => a.x - b.x)
+        .map((i) => i.str)
+        .join("\t")
+    )
+    .join("\n")
+    .trim();
+}
+
+function getRenderScale(page, targetDpi = 300, maxDim = 4500) {
+  const base = page.getViewport({ scale: 1 });
+  let scale = targetDpi / 72;
+  const longest = Math.max(base.width, base.height) * scale;
+  if (longest > maxDim) {
+    scale = maxDim / Math.max(base.width, base.height);
+  }
+  return Math.max(scale, 2.5);
+}
+
+function preprocessCanvas(canvas) {
+  const ctx = canvas.getContext("2d");
+  const { width, height } = canvas;
+  const imageData = ctx.getImageData(0, 0, width, height);
+  const d = imageData.data;
+
+  for (let i = 0; i < d.length; i += 4) {
+    const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const boosted = Math.min(255, Math.max(0, (gray - 128) * 1.5 + 128));
+    d[i] = d[i + 1] = d[i + 2] = boosted;
+    d[i + 3] = 255;
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+  return canvas;
 }
 
 async function ocrImageSource(source, onProgress) {
@@ -34,14 +98,39 @@ async function ocrImageSource(source, onProgress) {
   return data.text.trim();
 }
 
-async function renderPageToCanvas(page, scale = 2) {
+async function renderPageToCanvas(page) {
+  const scale = getRenderScale(page);
   const viewport = page.getViewport({ scale });
   const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d");
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   canvas.width = viewport.width;
   canvas.height = viewport.height;
+
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
   await page.render({ canvasContext: context, viewport }).promise;
-  return canvas;
+  return preprocessCanvas(canvas);
+}
+
+async function extractPageText(page, forceOcr, onProgress) {
+  const nativeText = extractNativePageText(await page.getTextContent());
+  const nativeScore = textQualityScore(nativeText);
+
+  if (!forceOcr && nativeScore >= 120) {
+    return { text: nativeText, method: "native" };
+  }
+
+  onProgress?.("Running high-res OCR…");
+  const canvas = await renderPageToCanvas(page);
+  const ocrText = await ocrImageSource(canvas, onProgress);
+  const ocrScore = textQualityScore(ocrText);
+
+  if (!forceOcr && nativeScore > ocrScore && nativeScore >= 40) {
+    return { text: nativeText, method: "native" };
+  }
+
+  return { text: ocrText, method: "ocr" };
 }
 
 export async function extractFromImage(file, onProgress) {
@@ -81,23 +170,15 @@ export async function extractFromPdf(file, forceOcr = false, onProgress) {
     onProgress?.(`Processing page ${i} of ${pageCount}…`, basePct);
 
     const page = await pdf.getPage(i);
-    let pageText = "";
-    let extractionMethod = "native";
+    const { text: pageText, method } = await extractPageText(
+      page,
+      forceOcr,
+      (status) => onProgress?.(status, basePct + 2)
+    );
 
-    if (!forceOcr) {
-      const content = await page.getTextContent();
-      pageText = content.items.map((item) => item.str).join(" ").trim();
-    }
+    if (method === "ocr") usedOcr = true;
 
-    if (forceOcr || !hasMeaningfulText(pageText)) {
-      onProgress?.(`OCR on page ${i}…`, basePct + 2);
-      const canvas = await renderPageToCanvas(page);
-      pageText = await ocrImageSource(canvas, () => {});
-      extractionMethod = "ocr";
-      usedOcr = true;
-    }
-
-    pages.push({ page: i, text: pageText, extraction_method: extractionMethod });
+    pages.push({ page: i, text: pageText, extraction_method: method });
     if (pageText) fullTextParts.push(pageText);
   }
 

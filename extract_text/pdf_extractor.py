@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import fitz
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageOps
 
 from extract_text.image_extractor import ocr_image
 
@@ -12,15 +12,31 @@ def is_pdf(path: Path) -> bool:
     return path.suffix.lower() in SUPPORTED_PDF_EXTENSIONS
 
 
-def _page_to_image(page: fitz.Page, dpi: int = 200) -> Image.Image:
+def _page_to_image(page: fitz.Page, dpi: int = 300) -> Image.Image:
     pixmap = page.get_pixmap(dpi=dpi)
     mode = "RGB" if pixmap.n < 4 else "RGBA"
-    return Image.frombytes(mode, (pixmap.width, pixmap.height), pixmap.samples)
+    img = Image.frombytes(mode, (pixmap.width, pixmap.height), pixmap.samples)
+    if img.mode == "RGBA":
+        background = Image.new("RGB", img.size, (255, 255, 255))
+        background.paste(img, mask=img.split()[3])
+        img = background
+    return ImageEnhance.Contrast(ImageOps.grayscale(img).convert("RGB")).enhance(1.4)
 
 
-def _page_has_meaningful_text(text: str, min_chars: int = 20) -> bool:
-    cleaned = "".join(ch for ch in text if ch.isalnum() or ch.isspace())
-    return len(cleaned.strip()) >= min_chars
+def _text_quality_score(text: str) -> int:
+    alnum = sum(ch.isalnum() for ch in text)
+    lines = sum(1 for line in text.splitlines() if line.strip())
+    return alnum + lines * 15
+
+
+def _extract_native_text(page: fitz.Page) -> str:
+    blocks = page.get_text("blocks")
+    lines: list[str] = []
+    for block in sorted(blocks, key=lambda b: (round(b[1], 1), round(b[0], 1))):
+        if len(block) < 5 or not block[4].strip():
+            continue
+        lines.append(block[4].strip())
+    return "\n".join(lines).strip()
 
 
 def extract_from_pdf(path: Path, force_ocr: bool = False) -> dict:
@@ -36,12 +52,20 @@ def extract_from_pdf(path: Path, force_ocr: bool = False) -> dict:
 
     with fitz.open(path) as doc:
         for index, page in enumerate(doc, start=1):
-            native_text = page.get_text("text").strip()
+            native_text = _extract_native_text(page)
+            native_score = _text_quality_score(native_text)
 
-            if force_ocr or not _page_has_meaningful_text(native_text):
-                page_text = ocr_image(_page_to_image(page))
-                used_ocr = True
-                extraction_method = "ocr"
+            if force_ocr or native_score < 120:
+                ocr_text = ocr_image(_page_to_image(page))
+                ocr_score = _text_quality_score(ocr_text)
+
+                if not force_ocr and native_score > ocr_score and native_score >= 40:
+                    page_text = native_text
+                    extraction_method = "native"
+                else:
+                    page_text = ocr_text
+                    extraction_method = "ocr"
+                    used_ocr = True
             else:
                 page_text = native_text
                 extraction_method = "native"
